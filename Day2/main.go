@@ -7,18 +7,10 @@ import (
 	"strings"
 )
 
-func main() {
+const directions = "roygbv"
+const dirLen = len(directions)
 
-	const directions = "roygbv"
-	const dirLen = len(directions)
-
-	file, err := os.ReadFile("./input.txt")
-	if err != nil {
-		log.Fatal(err)
-	}
-
-	a := []rune(string(file))
-
+func part1(a []rune) {
 	var length int
 	var before = 'r'
 
@@ -41,7 +33,51 @@ func main() {
 		}
 
 		length = length + distance
-		fmt.Printf("%v -> %v | Distance: %v Length: %v\n", string(before), string(i), distance, length)
+		//fmt.Printf("%v -> %v | Distance: %v Length: %v\n", string(before), string(i), distance, length)
 		before = i
 	}
+
+	fmt.Printf("Length: %v", length)
+}
+
+func part2(a []rune) {
+	var r strings.Builder
+	var o strings.Builder
+	var y strings.Builder
+	var g strings.Builder
+	var b strings.Builder
+	var v strings.Builder
+
+	for _, i := range a {
+		switch {
+		case i == 'r':
+			r.WriteRune(i)
+		case i == 'o':
+			o.WriteRune(i)
+		case i == 'y':
+			y.WriteRune(i)
+		case i == 'g':
+			g.WriteRune(i)
+		case i == 'b':
+			b.WriteRune(i)
+		case i == 'v':
+			v.WriteRune(i)
+		}
+	}
+	result := r.String() + v.String() + b.String() + g.String() + y.String() + o.String()
+
+	part1([]rune(string(result)))
+}
+
+func main() {
+
+	file, err := os.ReadFile("./input.txt")
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	a := []rune(string(file))
+
+	part1(a)
+	part2(a)
 }
